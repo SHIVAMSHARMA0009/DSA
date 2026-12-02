@@ -4,8 +4,37 @@
 using namespace std;
 
 class solution {
+
     public:
-    vector<int> better(vector<int>& nums) {
+
+    // T.C : O(n)   ||   S.C : O(n)
+    vector<int> brute(vector<int> nums) {
+        int n = nums.size();
+        vector<int> positives;
+        vector<int> negatives;
+
+        for (int value : nums) {
+            if (value > 0) {
+                positives.push_back(value);    // Append positive values to the list for even output indices.
+            }
+            else {
+                negatives.push_back(value);    // Append negative values to the list for odd output indices.
+            }
+        }
+
+        vector<int> result(n);
+
+        for (int i=0; i<n/2; i++) {        // insert one positive and one negative
+            result[2*i] = positives[i];
+            result[2*i+1] = negatives[i];
+        }
+
+        return result;
+    }
+
+
+    // T.C : O(n)   ||   S.C : O(1)
+    vector<int> optimal(vector<int> nums) {
         int n=nums.size();
         vector<int> result(n);
         int even=0;
@@ -45,16 +74,9 @@ int main() {
     }
     cout<<endl;
 
-    vector<int> ans2 = view.better(nums);
-    cout<<"The New Array (Better) : ";
-    for(int val : ans2) {
-        cout<<val<<" ";
-    }
-    cout<<endl;
-
-    vector<int> ans3 = view.optimal(nums);
+    vector<int> ans2 = view.optimal(nums);
     cout<<"The New Array (Optimal) : ";
-    for(int val : ans3) {
+    for(int val : ans2) {
         cout<<val<<" ";
     }
     cout<<endl;
