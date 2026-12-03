@@ -3,7 +3,8 @@
 /* Another Divide & Conquer Technique which works on two ways -> partition & recursive logic */
 
 /* Here we will pick one(PIVOT) element , then will find its correct(PIVOT) index and will put this element over there after putting split array into 
-   two part such that it should contain smaller element at left and greater element at right at PIVOT elemen t*/
+   two part such that it should contain smaller element at left and greater element at right at PIVOT element
+*/
 
 #include<bits/stdc++.h>
 using namespace std;
