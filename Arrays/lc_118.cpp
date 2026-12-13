@@ -18,7 +18,7 @@ class Solution {
 
     public:
     // Returns the first numRows rows of Pascal's Triangle.
-    vector<vector<int>> generate(int numRows) {
+    vector<vector<int>> generateBrute(int numRows) {
         vector<vector<int>> triangle;
 
         // Build every requested row from top to bottom.
@@ -33,6 +33,26 @@ class Solution {
             triangle.push_back(current);
         }
 
+        return triangle;
+    }
+
+
+
+    vector<vector<int>> generateOptimal(int numRows) {
+        vector<vector<int>> triangle;
+ 
+        // Build each row from top to bottom.
+        for (int row = 0; row < numRows; row++) {
+            vector<int> current(row + 1, 1);
+ 
+            // Fill only the interior positions from the previous row.
+            for (int col = 1; col < row; col++) {
+                current[col] = triangle[row - 1][col - 1] + triangle[row - 1][col];
+            }
+ 
+            triangle.push_back(current);
+        }
+ 
         return triangle;
     }
 };
@@ -81,8 +101,11 @@ int main() {
     
     Solution sol;
 
-    vector<vector<int>> answer = sol.generate(numRows);
+    vector<vector<int>> answer = sol.generateBrute(numRows);
     printTriangle(answer);
+
+    vector<vector<int>> answer1 = sol.generateOptimal(numRows);
+    printTriangle(answer1);
 
     return 0;
 }
